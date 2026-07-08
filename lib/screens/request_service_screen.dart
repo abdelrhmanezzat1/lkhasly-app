@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-
+import 'views/map_screen.dart';
 class RequestServiceScreen extends StatefulWidget {
   final String serviceTitle;
   const RequestServiceScreen({super.key, required this.serviceTitle});
@@ -50,9 +50,21 @@ class _RequestServiceScreenState extends State<RequestServiceScreen> {
       Position position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
+      
       setState(() {
         _locationMessage = "تم تحديد موقعك بنجاح:\nخط العرض: ${position.latitude}\nخط الطول: ${position.longitude}";
       });
+
+      // 🔥 السحر هنا: بمجرد جلب الإحداثيات بنجاح، ننتقل فوراً لشاشة الخريطة
+      if (mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const OsmMapSample(),
+          ),
+        );
+      }
+
     } catch (e) {
       setState(() {
         _locationMessage = "حدث خطأ أثناء جلب الموقع: $e";
