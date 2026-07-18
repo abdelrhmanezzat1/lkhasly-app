@@ -26,7 +26,6 @@ class OsmMapSample extends StatelessWidget {
           initialZoom: 16.0,          // درجة تقريب مناسبة لرؤية تفاصيل الشوارع
         ),
         children: [
-          // طبقة تحميل الخرائط مجاناً وبدون API Key من OpenStreetMap
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
             userAgentPackageName: 'com.example.lkhasly_app',
